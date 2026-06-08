@@ -1,0 +1,69 @@
+# Files and patterns to remove from public-release-clean branch
+
+This list was generated based on the deletion policy you approved.
+
+Explicit files (if present):
+- phase1_plan.md
+- phase2_1_plan.md
+- phase2_2_plan.md
+- phase2_3_plan.md
+- phase_2_3_plan_v2.md
+- phase_2_3_plan_v3.md
+- phase_2_3_plan_v4.md
+- phase_2_3_plan_v5.md
+- implementation_plan_v3.md
+- review.md
+- review_phase0.md
+- review_phase2_1.md
+- review_phase2_2.md
+- review_phase2_3.md
+- review_all_v1.md
+- Phase0_report.md
+- phase0_report.md
+- phase0_fix_report.md
+- phase0_final_report.md
+- Phase1_report.md
+- Phase2_1_report.md
+- Phase2_2_report.md
+- Phase2_3_report.md
+- Phase2_3_fix_report.md
+- Phase2_2_report.md
+
+Directories to remove (recursively):
+- backend/uploads/**
+- uploads/**
+- temp/**
+- logs/**
+- docs_v2/**
+
+Docs to delete:
+- docs/*.pdf (all PDFs in docs/)
+
+Pattern-based removals (wildcards):
+- plan*.md
+- review*.md
+- phase*_report*.md
+- implementation_plan*.md
+- *_draft.md
+- *_wip.md
+- *memo*.md
+- *note*.md
+- *log*.md
+
+Build / OS artifacts:
+- .DS_Store
+- node_modules/**
+- dist/**
+- build/**
+
+How to run the cleanup locally (recommended):
+1. git fetch origin
+2. git checkout -b public-release-clean origin/publicize-for-release
+3. chmod +x cleanup/run-cleanup.sh
+4. ./cleanup/run-cleanup.sh
+5. Inspect the commit: git show --name-only HEAD
+6. If OK, push the branch: git push origin public-release-clean
+
+Notes:
+- This script deletes files from the latest tree only. It does NOT rewrite history. If you need to remove these files from past commits, run git-filter-repo or BFG afterwards (I can provide those steps).
+- Please review the deletion list before running the script.
